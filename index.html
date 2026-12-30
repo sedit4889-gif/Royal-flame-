@@ -144,11 +144,12 @@
 <script>
   // IMPORTANT: Replace this with your WhatsApp number, including country code, without + or spaces.
   // Example format for India: 91XXXXXXXXXX
-  const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with your number, e.g. 919876543210
+  const WHATSAPP_NUMBER = "917001814009"; // Replace with your number, e.g. 919876543210
   const CALL_NUMBER = "+91XXXXXXXXXX";    // Replace with your phone number, e.g. +919876543210
   const baseMessage = "Hello Royal Flame! I would like to know more about your lighter collection.";
   const wa = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   document.getElementById("whatsappBtn").href = wa(baseMessage);
+  document.getElementById("whatsappBtn").setAttribute("aria-label", "Book or enquire with Royal Flame on WhatsApp");
   document.getElementById("callBtn").href = "tel:" + CALL_NUMBER;
   document.querySelectorAll(".order-link").forEach(link => {
     link.addEventListener("click", () => {
