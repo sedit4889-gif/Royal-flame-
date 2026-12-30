@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Royal Flame Lighter Shop — premium lighter collection, stylish designs and quality you can trust.">
+  <title>Royal Flame | Lighter Shop</title>
+  <style>
+    :root{--gold:#e9b94f;--gold2:#ffd978;--red:#e32124;--bg:#080808;--panel:#121212;--muted:#b8b3a9;--line:rgba(233,185,79,.25)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#f7f3ea;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-weight:bold;letter-spacing:1px;color:var(--gold2);font-size:1.2rem}
+    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4b160b,#080808 70%);box-shadow:0 0 20px #e3212433}
+    .brand-mark span{font-size:1.3rem}
+    nav{display:flex;align-items:center;gap:26px;color:#ddd;font-size:.9rem}
+    nav a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#f5d477,#b77b1c);color:#170e02;font-weight:800;border:0;transition:.2s;box-shadow:0 8px 25px #d79b2822}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-outline{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+    .hero{position:relative;overflow:hidden;padding:90px 0 86px;background:radial-gradient(ellipse at 78% 42%,#5b160d 0,transparent 34%),radial-gradient(ellipse at 10% 90%,#3a1907 0,transparent 35%),linear-gradient(120deg,#080808 30%,#160b08 100%)}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 48%,#e3212412 48.2%,transparent 65%);pointer-events:none}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+    .eyebrow{display:inline-block;color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:.72rem;font-weight:bold;margin-bottom:18px}
+    h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.4rem,8vw,6.7rem);line-height:.92;letter-spacing:-3px;color:var(--gold2);text-shadow:0 4px 0 #6c3d08,0 10px 30px #e3a52b33}
+    h1 em{display:block;color:#f4eee3;font-style:italic;font-weight:normal;margin-left:8%}
+    .hero p{max-width:520px;color:#d2ccc2;margin:26px 0 30px;font-size:1.05rem}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-art{min-height:410px;display:grid;place-items:center;position:relative}
+    .orb{width:min(390px,85vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#38140c 0,#170b08 47%,#090909 70%);border:1px solid #dcae4c88;box-shadow:0 0 70px #e3212426,inset 0 0 55px #e8ad3320;position:relative}
+    .orb:before{content:"";position:absolute;inset:15px;border:1px solid #e9b94f55;border-radius:50%}
+    .flame{font-size:clamp(7rem,18vw,12rem);filter:drop-shadow(0 0 22px #ff4a00);transform:translateY(-7px)}
+    .orb-label{position:absolute;bottom:45px;font-family:Georgia,serif;color:var(--gold2);letter-spacing:5px;font-size:.75rem}
+    .spark{position:absolute;color:var(--gold2);font-size:1.5rem}.s1{top:8%;left:12%}.s2{right:5%;top:25%}.s3{bottom:16%;left:4%}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0c0a}
+    .strip-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:19px 0;text-align:center}
+    .strip strong{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:1.05rem}
+    .strip span{font-size:.8rem;color:var(--muted)}
+    section{padding:78px 0}
+    .section-head{text-align:center;margin:0 auto 38px;max-width:650px}
+    .section-head .eyebrow{margin-bottom:9px}
+    h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--gold2);line-height:1.15}
+    .section-head p{color:var(--muted);margin-top:12px}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:linear-gradient(145deg,#171513,#0d0d0d);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+    .card:hover{transform:translateY(-6px);border-color:#d7a63f88;box-shadow:0 15px 40px #0008}
+    .product-art{height:220px;display:grid;place-items:center;background:radial-gradient(circle at center,#44200d,#17100b 55%,#0b0b0b);font-size:5.5rem;position:relative}
+    .product-art:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .card-body{padding:22px}
+    .card h3{font-family:Georgia,serif;color:#f5d477;font-size:1.3rem;margin-bottom:7px}
+    .card p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+    .text-link{color:var(--gold2);font-weight:bold;font-size:.9rem}
+    .about{background:linear-gradient(120deg,#111,#0b0b0b);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .about-box{border:1px solid var(--line);border-radius:20px;padding:34px;background:radial-gradient(circle at top right,#3b170d,#111 60%);min-height:270px;display:flex;flex-direction:column;justify-content:center}
+    .about-box .big{font-family:Georgia,serif;font-size:3rem;color:var(--gold2)}
+    .about p{color:var(--muted);margin-top:15px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .feature{padding:18px;border:1px solid var(--line);border-radius:14px;background:#10100f}
+    .feature b{display:block;color:var(--gold2);margin-bottom:4px}
+    .feature span{font-size:.82rem;color:var(--muted)}
+    .cta{padding:65px 0;text-align:center;background:radial-gradient(ellipse at center,#48180d 0,#100b09 55%,#080808 100%)}
+    .cta p{color:#d0c8bd;margin:12px auto 25px;max-width:570px}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:#928b80;font-size:.83rem}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .gold{color:var(--gold2)}
+    @media(max-width:760px){nav{display:none}.hero{padding:65px 0 55px}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-art{min-height:310px;order:-1}.orb{width:280px}.products{grid-template-columns:1fr}.product-art{height:185px}.strip-inner{grid-template-columns:1fr;gap:12px}.features{grid-template-columns:1fr}section{padding:58px 0}.hero p{font-size:.98rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-mark"><span>👑</span></span> ROYAL FLAME</a>
+    <nav><a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="btn" href="#contact">Enquire Now ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Premium Lighter Collection</span>
+        <h1>ROYAL <em>FLAME.</em></h1>
+        <p>Make every detail count. Explore stylish lighter designs with a premium look, carefully selected for people who appreciate standout style.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#collection">Explore Collection</a>
+          <a class="btn btn-outline" href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Flame-inspired brand artwork">
+        <div class="orb"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="flame">🔥</div><div class="orb-label">LIGHT UP YOUR STYLE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="wrap strip-inner">
+    <div><strong>Premium Collection</strong><span>Standout lighter styles</span></div>
+    <div><strong>Stylish Designs</strong><span>Find a look you love</span></div>
+    <div><strong>Customer Enquiries</strong><span>Message us to know more</span></div>
+  </div></div>
+
+  <section id="collection">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Discover the collection</span><h2>Find Your Signature Style</h2><p>Browse our featured styles. Message us for current availability, details and ordering.</p></div>
+      <div class="products">
+        <article class="card"><div class="product-art">🔥</div><div class="card-body"><h3>Classic Flame</h3><p>A timeless, clean look for everyday style.</p><a class="text-link order-link" href="#contact" data-item="Classic Flame">Enquire about this style ↗</a></div></article>
+        <article class="card"><div class="product-art">👑</div><div class="card-body"><h3>Royal Edition</h3><p>A bold statement look with a premium finish.</p><a class="text-link order-link" href="#contact" data-item="Royal Edition">Enquire about this style ↗</a></div></article>
+        <article class="card"><div class="product-art">✨</div><div class="card-body"><h3>Designer Collection</h3><p>Distinctive designs for a standout collection.</p><a class="text-link order-link" href="#contact" data-item="Designer Collection">Enquire about this style ↗</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div><span class="eyebrow">The Royal Flame identity</span><h2>Style That Makes a Statement.</h2><p>Royal Flame is built around a simple idea: great design deserves attention. Explore our lighter collection and get in touch for product information and availability.</p>
+        <div class="features">
+          <div class="feature"><b>✦ Premium Look</b><span>Distinctive styling</span></div>
+          <div class="feature"><b>♛ Stylish Designs</b><span>Curated appearance</span></div>
+          <div class="feature"><b>✉ Easy Enquiry</b><span>Direct customer contact</span></div>
+        </div>
+      </div>
+      <div class="about-box"><div class="big">RF</div><h3 class="gold">ROYAL FLAME LIGHTER SHOP</h3><p>LIGHT UP YOUR STYLE.</p><p>Premium Lighters · Stylish Designs · Customer Enquiries</p></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap"><span class="eyebrow">Let's connect</span><h2>Ready to Find Your Style?</h2><p>For product details, availability and orders, contact Royal Flame directly on WhatsApp.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn" id="whatsappBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp Booking ↗</a>
+        <a class="btn btn-outline" id="callBtn" href="tel:+910000000000">☎ Call Now</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/_sahabuddin_99/" target="_blank" rel="noopener">◎ Instagram</a>
+      </div>
+      <p style="font-size:.78rem;margin-top:16px;color:#938a7c">WhatsApp and call buttons need your real business number added before publishing.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> <span class="gold">ROYAL FLAME</span>. All Rights Reserved.</span><span>Designed &amp; Developed by <a class="gold" href="https://www.instagram.com/be.like_sahil/" target="_blank" rel="noopener">@be.like_sahil</a></span></div></footer>
+<script>
+  // IMPORTANT: Replace this with your WhatsApp number, including country code, without + or spaces.
+  // Example format for India: 91XXXXXXXXXX
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with your number, e.g. 919876543210
+  const CALL_NUMBER = "+91XXXXXXXXXX";    // Replace with your phone number, e.g. +919876543210
+  const baseMessage = "Hello Royal Flame! I would like to know more about your lighter collection.";
+  const wa = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  document.getElementById("whatsappBtn").href = wa(baseMessage);
+  document.getElementById("callBtn").href = "tel:" + CALL_NUMBER;
+  document.querySelectorAll(".order-link").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("whatsappBtn").href = wa("Hello Royal Flame! Please share details and availability for: " + link.dataset.item + ".");
+    });
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
