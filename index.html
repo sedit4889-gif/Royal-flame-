@@ -51,6 +51,16 @@
     .card:hover{transform:translateY(-6px);border-color:#d7a63f88;box-shadow:0 15px 40px #0008}
     .product-art{height:220px;display:grid;place-items:center;background:radial-gradient(circle at center,#44200d,#17100b 55%,#0b0b0b);font-size:5.5rem;position:relative}
     .product-art:after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .gallery-item{position:relative;min-height:330px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#48200e,#17100b 55%,#090909);display:flex;align-items:center;justify-content:center;isolation:isolate}
+    .gallery-item:before{content:"";position:absolute;inset:9px;border:1px solid #e9b94f33;border-radius:10px;z-index:1;pointer-events:none}
+    .gallery-item img{width:100%;height:330px;display:block;object-fit:contain;background:#0c0b0a;transition:transform .35s ease}
+    .gallery-item:hover img{transform:scale(1.035)}
+    .gallery-caption{z-index:2;pointer-events:none}
+    .gallery-caption{position:absolute;left:0;right:0;bottom:0;padding:35px 16px 15px;background:linear-gradient(transparent,rgba(0,0,0,.94));text-align:center}
+    .gallery-caption strong{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:1.1rem}
+    .gallery-caption span{font-size:.78rem;color:#c8c0b4}
+    .gallery-note{text-align:center;color:var(--muted);font-size:.83rem;margin-top:20px}
     .card-body{padding:22px}
     .card h3{font-family:Georgia,serif;color:#f5d477;font-size:1.3rem;margin-bottom:7px}
     .card p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
@@ -69,14 +79,14 @@
     footer{padding:28px 0;border-top:1px solid var(--line);color:#928b80;font-size:.83rem}
     .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .gold{color:var(--gold2)}
-    @media(max-width:760px){nav{display:none}.hero{padding:65px 0 55px}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-art{min-height:310px;order:-1}.orb{width:280px}.products{grid-template-columns:1fr}.product-art{height:185px}.strip-inner{grid-template-columns:1fr;gap:12px}.features{grid-template-columns:1fr}section{padding:58px 0}.hero p{font-size:.98rem}}
+    @media(max-width:760px){nav{display:none}.hero{padding:65px 0 55px}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-art{min-height:310px;order:-1}.orb{width:280px}.products,.gallery-grid{grid-template-columns:1fr}.product-art{height:185px}.gallery-item{min-height:235px}.strip-inner{grid-template-columns:1fr;gap:12px}.features{grid-template-columns:1fr}section{padding:58px 0}.hero p{font-size:.98rem}}
   </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home"><span class="brand-mark"><span>👑</span></span> ROYAL FLAME</a>
-    <nav><a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#home">Home</a><a href="#collection">Collection</a><a href="#gallery">Product Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <a class="btn" href="#contact">Enquire Now ↗</a>
   </div>
 </header>
@@ -116,6 +126,20 @@
     </div>
   </section>
 
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Royal Flame showcase</span><h2>Product Gallery</h2><p>Explore selected lighter designs from the Royal Flame collection. Contact us for product details and availability.</p></div>
+      <div class="gallery-grid">
+        <a class="gallery-item" href="images/lighter-01.jpg" target="_blank" rel="noopener"><img src="images/lighter-01.jpg" alt="Silver lighter with wave engraving" loading="lazy"><div class="gallery-caption"><strong>Silver Wave</strong><span>Engraved metallic finish</span></div></a>
+        <a class="gallery-item" href="images/lighter-02.jpg" target="_blank" rel="noopener"><img src="images/lighter-02.jpg" alt="Silver eagle design lighter in presentation box" loading="lazy"><div class="gallery-caption"><strong>Eagle Edition</strong><span>Collector-style design</span></div></a>
+        <a class="gallery-item" href="images/lighter-03.jpg" target="_blank" rel="noopener"><img src="images/lighter-03.jpg" alt="Gold textured classic lighter" loading="lazy"><div class="gallery-caption"><strong>Golden Classic</strong><span>Textured gold finish</span></div></a>
+        <a class="gallery-item" href="images/lighter-04.jpg" target="_blank" rel="noopener"><img src="images/lighter-04.jpg" alt="Sculpted gold lighter design" loading="lazy"><div class="gallery-caption"><strong>Golden Sculpt</strong><span>Sculpted premium design</span></div></a>
+        <a class="gallery-item" href="images/lighter-05.jpg" target="_blank" rel="noopener"><img src="images/lighter-05.jpg" alt="Gold lighter with flame" loading="lazy"><div class="gallery-caption"><strong>Flame Signature</strong><span>Golden lighter with flame</span></div></a>
+      </div>
+      <p class="gallery-note">Tap any product photo to view it larger. For product details and availability, use the WhatsApp booking button.</p>
+    </div>
+  </section>
+
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div><span class="eyebrow">The Royal Flame identity</span><h2>Style That Makes a Statement.</h2><p>Royal Flame is built around a simple idea: great design deserves attention. Explore our lighter collection and get in touch for product information and availability.</p>
@@ -133,10 +157,10 @@
     <div class="wrap"><span class="eyebrow">Let's connect</span><h2>Ready to Find Your Style?</h2><p>For product details, availability and orders, contact Royal Flame directly on WhatsApp.</p>
       <div class="hero-actions" style="justify-content:center">
         <a class="btn" id="whatsappBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp Booking ↗</a>
-        <a class="btn btn-outline" id="callBtn" href="tel:+910000000000">☎ Call Now</a>
+        <a class="btn btn-outline" id="callBtn" href="tel:+917001814009">☎ Call Now</a>
         <a class="btn btn-outline" href="https://www.instagram.com/_sahabuddin_99/" target="_blank" rel="noopener">◎ Instagram</a>
       </div>
-      <p style="font-size:.78rem;margin-top:16px;color:#938a7c">WhatsApp and call buttons need your real business number added before publishing.</p>
+      <p style="font-size:.78rem;margin-top:16px;color:#938a7c">Call or WhatsApp us directly for product details and booking.</p>
     </div>
   </section>
 </main>
@@ -145,9 +169,10 @@
   // IMPORTANT: Replace this with your WhatsApp number, including country code, without + or spaces.
   // Example format for India: 91XXXXXXXXXX
   const WHATSAPP_NUMBER = "917001814009"; // Replace with your number, e.g. 919876543210
-  const CALL_NUMBER = "+91XXXXXXXXXX";    // Replace with your phone number, e.g. +919876543210
+  const CALL_NUMBER = "+917001814009";
   const baseMessage = "Hello Royal Flame! I would like to know more about your lighter collection.";
   const wa = (message) => "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  document.getElementById("callBtn").href = "tel:" + CALL_NUMBER;
   document.getElementById("whatsappBtn").href = wa(baseMessage);
   document.getElementById("whatsappBtn").setAttribute("aria-label", "Book or enquire with Royal Flame on WhatsApp");
   document.getElementById("callBtn").href = "tel:" + CALL_NUMBER;
